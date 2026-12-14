@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flexora</title>
+  <link rel="stylesheet" href="glass.css?v=13">
+</head>
+<body>
+
+  <div id="ob" class="modal" style="z-index:100; display:flex; flex-direction:column; justify-content:space-between;">
+    <div id="s1" style="margin:auto 0;">
+      <h1 style="font-size:32px; font-weight:800;">Welcome to Flexora</h1>
+      <p class="sub-text mt-2">Pure Dark & White Liquid Glass music experience.</p>
+      <button onclick="go(2)" class="accent-bg mt-6" style="padding:12px 24px; border-radius:24px; font-weight:700; font-size:14px;">Continue</button>
+    </div>
+    <div id="s2" class="hidden" style="margin:auto 0; text-align:center;">
+      <img src="anushka.jpg" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:2px solid var(--border);">
+      <h2 class="mt-4" style="font-size:22px; font-weight:700;">Made by Anushka</h2>
+      <p class="sub-text mt-2">for Flexora • Made in Sri Lanka</p>
+      <button onclick="go(3)" class="accent-bg mt-6" style="padding:12px 24px; border-radius:24px; font-weight:700; font-size:14px;">Next</button>
+    </div>
+    <div id="s3" class="hidden" style="margin:auto 0;">
+      <h2 style="font-size:24px; font-weight:700;">Ready to vibe?</h2>
+      <p class="sub-text mt-2">Stream tracks, customize sound effects & play offline.</p>
+      <button onclick="endOb()" class="accent-bg mt-6" style="padding:12px 24px; border-radius:24px; font-weight:700; font-size:14px;">Start listening</button>
+    </div>
+  </div>
+
+  <div id="tab-home" style="padding:18px 16px;">
+    <div class="row">
+      <div class="flex gap-2"><span class="accent-bg" style="width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:900;">f</span><span style="font-size:20px; font-weight:800;">flexora</span></div>
+      <button id="homeTopBtn" onclick="openModal('settingsModal')" class="card" style="width:40px; height:40px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; overflow:hidden;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+    <h1 class="mt-6" style="font-size:26px; font-weight:800;">Listen again</h1>
+    <div id="homeList" class="mt-3" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+
+  <div id="miniPlayer" onclick="openModal('fullPlayer')" class="mini-player glass-bar hidden">
+    <div class="accent-bg" style="width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800;">♪</div>
+    <div style="flex:1; min-width:0;">
+      <div id="mTitle" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+      <div id="mArtist" class="sub-text" style="font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+    </div>
+    <button onclick="event.stopPropagation(); togglePlay()" id="mPlayBtn" style="padding:6px;"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg></button>
+    <button onclick="event.stopPropagation(); nextSong()" style="padding:6px;"><svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+  </div>
+  <div id="fullPlayer" class="modal hidden" style="z-index:90; padding:0; background:linear-gradient(180deg, #43302b 0%, #1a1817 55%, #0e0e10 100%); display:flex; flex-direction:column; justify-content:space-between;">
+    <div style="position:relative; height:48%; background:linear-gradient(135deg, #b45309, #1e1b4b); display:flex; align-items:center; justify-content:center; mask-image:linear-gradient(to bottom, black 65%, transparent 100%); -webkit-mask-image:linear-gradient(to bottom, black 65%, transparent 100%);">
+      <span style="font-size:72px; opacity:0.8;">🎵</span>
+      <div class="row" style="position:absolute; top:16px; left:16px; right:16px;">
+        <button onclick="closeModal('fullPlayer')" style="width:36px; height:36px; border-radius:50%; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <span style="font-size:11px; background:rgba(0,0,0,0.4); padding:5px 12px; border-radius:20px;">Playing from Flexora</span>
+        <button onclick="openModal('fxModal')" style="width:36px; height:36px; border-radius:50%; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+      </div>
+    </div>
+
+    <div style="padding:20px 20px 34px; display:flex; flex-direction:column; gap:20px;">
+      <div class="card row" style="background:rgba(255,255,255,0.08); border-radius:18px;">
+        <div style="min-width:0; padding-right:10px;">
+          <div id="fTitle" style="font-size:17px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+          <div id="fArtist" class="sub-text" style="font-size:12px;"></div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleLike()" id="likeBtn" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          <button onclick="openModal('fxModal')" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
+        </div>
+      </div>
+
+      <div>
+        <input type="range" id="seekBar" value="0" max="100" oninput="seekAudio(this.value)">
+        <div class="row mt-2" style="font-size:11px; color:var(--sub);">
+          <span id="curTime">0:00</span><span style="background:rgba(255,255,255,0.08); padding:3px 10px; border-radius:12px;">OPUS • 56 kbps • 48 kHz</span><span id="durTime">-0:00</span>
+        </div>
+      </div>
+
+      <div class="row" style="padding:0 8px;">
+        <button onclick="toggleShuffle()" id="shufBtn" style="color:var(--sub);"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+        <button onclick="prevSong()" style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+        <button onclick="togglePlay()" id="fPlayBtn" style="width:68px; height:68px; border-radius:50%; background:rgba(255,255,255,0.22); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24" style="width:28px; height:28px;"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg></button>
+        <button onclick="nextSong()" style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center;"><svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+        <button onclick="toggleRepeat()" id="repBtn" style="color:var(--sub);"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fxModal" class="modal hidden" style="z-index:95;">
+    <div class="row">
+      <div><h2 style="font-size:18px; font-weight:700;">Sound effects</h2><p id="fxStatus" class="sub-text">Off</p></div>
+      <div class="flex gap-2">
+        <button onclick="setPreset('flat')" class="card" style="padding:6px 12px; border-radius:20px; font-size:12px;">Reset to flat</button>
+        <button onclick="closeModal('fxModal')" class="card" style="padding:8px; border-radius:50%;">✕</button>
+      </div>
+    </div>
+    <div class="flex gap-2 mt-4" style="overflow-x:auto; padding-bottom:4px;">
+      <button onclick="setPreset('flat')" class="card" style="padding:8px 14px; border-radius:20px; font-size:12px; white-space:nowrap;">Flat</button>
+      <button onclick="setPreset('bass')" class="card" style="padding:8px 14px; border-radius:20px; font-size:12px; white-space:nowrap;">Bass boost</button>
+      <button onclick="setPreset('slowed')" class="card" style="padding:8px 14px; border-radius:20px; font-size:12px; white-space:nowrap;">Slowed + reverb</button>
+      <button onclick="setPreset('nightcore')" class="card" style="padding:8px 14px; border-radius:20px; font-size:12px; white-space:nowrap;">Nightcore</button>
+    </div>
+    <div class="card mt-6" style="display:flex; flex-direction:column; gap:20px;">
+      <div><div class="row" style="font-size:13px;"><span>Slowed / sped up</span><span id="spdVal" class="sub-text">1.00x</span></div><input class="mt-2" type="range" id="spdSlider" min="0.7" max="1.4" step="0.05" value="1.0" oninput="setSpeed(this.value)"></div>
+      <div><div class="row" style="font-size:13px;"><span>Bass boost</span><span id="bassVal" class="sub-text">+0.0 dB</span></div><input class="mt-2" type="range" id="bassSlider" min="0" max="18" value="0" oninput="setBass(this.value)"></div>
+    </div>
+  </div>
+
+  <audio id="aud" crossorigin="anonymous"></audio>
+  <script src="app.js?v=16"></script>
+  <script src="api.js?v=16"></script>
+  <script src="fix_ui.js?v=16"></script>
+  <script src="settings.js?v=16"></script>
+  <script type="module" src="auth_fb.js?v=16"></script>
+</body>
+</html>
